@@ -72,7 +72,26 @@ Copy one from [`worlds/`](worlds/) into the `worlds` folder of your pack and wri
 | `world` | The land: `snow`, `island`, `hills`, `ranges`, `rocks`, `regions` and `climate`, in metres, degrees and percent |
 | `title`, `start`, `sun`, `haze` | Its name, the hour it begins at, the sun's way and the haze |
 
-`omnigei pack test` reads a world with the same code that makes the land. The command that builds a world from a pack is still in the making. The trees, plants and stones in the pictures aren't in this pack. [SOURCES.md](SOURCES.md) says where they are from.
+`omnigei pack test` reads a world with the same code that makes the land. Then build it:
+
+```sh
+omnigei pack cook my_world ../my_world --art FOLDER
+```
+
+`cook` also takes a world of this pack as it is, such as `default:painted/lagoon`. It needs a checkout of the engine. Worlds with the look `storybook` need no `--art`. The others take their trees and stones from that folder, since no recipe makes those yet, and the engine says how to get it.
+
+## Mix worlds in a menu
+
+A menu takes a world and swaps what lies on its grounds, without a copy of it. This is `menus/real_rock.json`:
+
+```json
+{"world": "default:painted/peaks",
+ "swap": {"materials": {"cliff": "default:realistic/grey_cliff", "snow": "default:realistic/snow"}}}
+```
+
+`cook` takes its name too. Another pack can be used in the same menu, so you can mix the work of several people.
+
+The trees, plants and stones in the pictures aren't in this pack. [SOURCES.md](SOURCES.md) says where they are from.
 
 ## Publish your own
 
