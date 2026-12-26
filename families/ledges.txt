@@ -1,0 +1,81 @@
+; Layered rock: thick and thin beds, each broken into blocks of its own, with worn seams, ledges and weather on it.
+sliders beds=150 blocks=150 wear=130 rough=130 cracks=120 stain=90 dust=70 vary=140
+colours dark_rock=4c4038 rock=98846e dark_bed=5a4234 light_bed=b0906e stain=2e2620 dust=b89a76
+half = flat 0.5
+warp = grain layers=5 x=3 y=3 salt=1 keep=0.55
+fold = grain layers=4 x=2 y=2 salt=2 keep=0.5
+fine = grain layers=4 x=50 y=50 salt=3 keep=0.8
+grit = grain layers=2 x=280 y=280 salt=4 keep=0.9
+; thick beds in blocks
+ae = split edge warp=warp x=4 y=7 salt=11 jitter=0.9 shift=0.5 bend=0.05
+ai = split id warp=warp x=4 y=7 salt=11 jitter=0.9 shift=0.5 bend=0.05
+ax = split across warp=warp x=4 y=7 salt=11 jitter=0.9 shift=0.5 bend=0.05
+ay = split down warp=warp x=4 y=7 salt=11 jitter=0.9 shift=0.5 bend=0.05
+ap = slope ax ay ai tilt=13000 salt=12
+; thin beds in some of them
+be = split edge warp=warp x=8 y=23 salt=13 jitter=0.9 shift=0.5 bend=0.05
+bi = split id warp=warp x=8 y=23 salt=13 jitter=0.9 shift=0.5 bend=0.05
+bx = split across warp=warp x=8 y=23 salt=13 jitter=0.9 shift=0.5 bend=0.05
+by = split down warp=warp x=8 y=23 salt=13 jitter=0.9 shift=0.5 bend=0.05
+bp = slope bx by bi tilt=12000 salt=14
+; broken faces across the beds
+ci = cells id warp=warp x=13 y=15 salt=15 jitter=0.95 bend=0.03
+cx = cells across warp=warp x=13 y=15 salt=15 jitter=0.95 bend=0.03
+cy = cells down warp=warp x=13 y=15 salt=15 jitter=0.95 bend=0.03
+cp = slope cx cy ci tilt=15000 salt=16
+rag = ragged layers=6 warp=fold x=7 y=9 salt=17 bend=0.03 bendy=0.03 keep=0.6
+; which places are thinly bedded, and which are massive
+where = grain layers=3 x=2 y=3 salt=18 keep=0.5
+thin = rise where from=0.44 to=0.58
+wa = rise ae from=0.0 to=@wear(0.03,0.16)
+wb = rise be from=0.0 to=@wear(0.05,0.30)
+bt = mix half bi thin
+bq = mix half bp thin
+bw = turn wb
+bs = times bw thin
+seam = turn wa
+h1 = lean half fold by=0.35
+h2 = lean h1 ai by=@beds(0.05,0.60)
+h3 = lean h2 ap by=@blocks(0.05,0.35)
+h4 = lean h3 bt by=@beds(0.05,0.34)
+h5 = lean h4 bq by=@blocks(0.02,0.16)
+h6 = lean h5 cp by=@blocks(0.04,0.26)
+h7 = lean h6 rag by=@rough(0.05,0.32) mid=0.3
+h8 = lean h7 fine by=@rough(0.02,0.08)
+open0 = grain layers=4 x=3 y=4 salt=24 keep=0.6
+some = rise open0 from=0.34 to=0.62
+j1 = times seam some
+h9 = lean h8 j1 by=@cracks(0.0,-0.34) mid=0
+height = lean h9 bs by=@cracks(0.0,-0.16) mid=0
+near = hollow near gain=5
+hol = hollow mid gain=2.5
+wide = hollow wide gain=1.3
+cloud = grain layers=6 x=3 y=3 salt=21 keep=0.7
+v1 = lean half ai by=@vary(0.0,0.22)
+v2 = lean v1 bt by=@vary(0.0,0.20)
+v3 = lean v2 cloud by=0.6
+v4 = lean v3 fine by=0.5
+v5 = lean v4 grit by=0.3
+v6 = lean v5 hol by=-0.6
+v7 = lean v6 wide by=-0.6
+tone = lean v7 near by=-0.45
+; stone changes from layer to layer, and only a little from block to block
+lay = grain layers=4 warp=warp x=1 y=7 salt=25 keep=0.6 bend=0.05
+c1 = lean lay ai by=0.18
+c2 = lean c1 bt by=0.14
+c3 = lean c2 cloud by=0.35
+bedany = rise c3 from=0.44 to=0.66
+; water runs down
+run = grain layers=4 warp=fold x=20 y=2 salt=22 keep=0.65 bend=0.02 bendy=0
+s1 = lean run cloud by=0.8
+s2 = lean s1 fine by=0.35
+s3 = rise s2 from=@stain(0.98,0.36) to=@stain(1.0,0.90)
+; dust lies in what is hollow
+d1 = lean wide cloud by=0.7
+d2 = lean d1 fine by=0.4
+d3 = rise d2 from=@dust(0.99,0.42) to=@dust(1.0,0.80)
+layer - tone $dark_rock $rock rough=0.93,0.82
+layer bedany tone $dark_bed $light_bed rough=0.95,0.86
+layer s3 tone $stain $dark_rock rough=0.86,0.8
+layer d3 tone $dark_rock $dust rough=0.98,0.95
+end height deep=40000 wide=3000 sky=1.0

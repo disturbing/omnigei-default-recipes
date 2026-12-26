@@ -1,0 +1,57 @@
+; Moss: cushions of many tiny stars, old brown ones, and the stone or earth that they grow on.
+sliders cushions=220 cover=220 old=70 stars=160 fallen=20
+colours ground=3b3428 light_ground=6e6452 dark_moss=1f2a0c moss=4c6018 light_moss=86963a old_moss=7a6a30 fallen=8a6b42
+half = flat 0.5
+lie = grain layers=5 x=2 y=2 salt=1 keep=0.6
+mid = grain layers=4 x=9 y=9 salt=2 keep=0.6
+fine = grain layers=3 x=70 y=70 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+g1 = lean half lie by=0.35
+g2 = lean g1 fine by=0.10
+big = pebbles tall warp=mid x=6 y=6 salt=5 many=130 size=1.0 thin=0.9 bend=0.03
+small = pebbles tall warp=mid x=15 y=15 salt=6 many=150 size=1.0 thin=0.9 bend=0.012
+; stars: short leaves in every direction, in two sizes
+s0 = litter tall x=84 y=84 salt=11 many=250 size=@stars(0.6,1.0) thin=0.16
+si = litter id x=84 y=84 salt=11 many=250 size=@stars(0.6,1.0) thin=0.16
+s1 = litter tall x=130 y=130 salt=12 many=250 size=@stars(0.6,1.0) thin=0.2
+sj = litter id x=130 y=130 salt=12 many=250 size=@stars(0.6,1.0) thin=0.2
+m0 = lean half lie by=0.35
+m1 = lean m0 big by=@cushions(0.02,0.55) mid=0.35
+m2 = lean m1 small by=@cushions(0.04,0.34) mid=0.35
+star = max s0 s1
+which = over s0 s1 soft=0.02
+sid = mix sj si which
+m3 = lean m2 star by=0.08 mid=0.4
+c0 = lean lie mid by=0.7
+c1 = lean c0 big by=0.35 mid=0.35
+on = rise c1 from=@cover(0.95,0.02) to=@cover(1.0,0.14)
+m4 = mix g2 m3 on
+l0 = litter tall warp=mid x=5 y=5 salt=13 many=@fallen(0,70) size=0.2 thin=0.5 bend=0.004
+li = litter id warp=mid x=5 y=5 salt=13 many=@fallen(0,70) size=0.2 thin=0.5 bend=0.004
+l1 = rise l0 from=0.0 to=0.1
+height = lean m4 l1 by=0.07 mid=0
+near = hollow near gain=3
+hol = hollow mid gain=2.5
+wide = hollow wide gain=2
+t1 = lean half sid by=0.55
+t2 = lean t1 near by=-0.7
+t3 = lean t2 hol by=-0.8
+t4 = lean t3 wide by=-0.8
+t5 = lean t4 mid by=0.4
+t6 = lean t5 lie by=0.2
+tone = lean t6 small by=0.30 mid=0.35
+bright = rise tone from=0.50 to=1.0
+o0 = lean lie fine by=0.5
+o1 = lean o0 sid by=0.4
+o2 = rise o1 from=@old(0.99,0.35) to=@old(1.0,0.85)
+old = times o2 on
+light = times bright on
+e1 = lean half fine by=0.8
+e2 = lean e1 hol by=-0.5
+lt = lean li fine by=0.6
+layer - e2 $ground $light_ground rough=0.95,0.92
+layer on tone $dark_moss $moss rough=0.98,0.94
+layer light bright $moss $light_moss rough=0.95,0.92
+layer old tone $dark_moss $old_moss rough=0.97,0.95
+layer l1 lt $ground $fallen rough=0.9,0.8
+end height deep=5000 wide=1000 sky=1.0

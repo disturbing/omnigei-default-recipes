@@ -1,0 +1,66 @@
+; Paving of rounded stones set by hand, with worn tops and earth or moss in the joints.
+sliders size=120 uneven=150 worn=120 joint=100 moss=60 dirt=90 vary=170
+colours dark_stone=4b4a49 stone=8f8b84 warm_stone=86705c earth=3a3026 sand=82745f moss=4b5a24 light_moss=7d8a3c
+half = flat 0.5
+lie = grain layers=4 x=2 y=2 salt=1 keep=0.55
+wave = grain layers=4 x=11 y=11 salt=2 keep=0.55
+fine = grain layers=4 x=60 y=60 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+gap = cells edge warp=wave x=@size(18,8) y=@size(20,9) salt=5 jitter=@uneven(0.35,1.0) bend=0.009
+id = cells id warp=wave x=@size(18,8) y=@size(20,9) salt=5 jitter=@uneven(0.35,1.0) bend=0.009
+dx = cells across warp=wave x=@size(18,8) y=@size(20,9) salt=5 jitter=@uneven(0.35,1.0) bend=0.009
+dy = cells down warp=wave x=@size(18,8) y=@size(20,9) salt=5 jitter=@uneven(0.35,1.0) bend=0.009
+mid = cells near warp=wave x=@size(18,8) y=@size(20,9) salt=5 jitter=@uneven(0.35,1.0) bend=0.009
+tilt = slope dx dy id tilt=1500 salt=6
+round = rise gap from=0.0 to=@worn(0.12,0.38)
+c0 = lean round mid by=-0.22 mid=0.3
+c1 = lean c0 id by=0.22
+c2 = lean c1 tilt by=0.35
+chip = ragged layers=4 by=id x=9 y=9 salt=7 keep=0.6
+c3 = lean c2 chip by=@worn(0.30,0.03) mid=0.3
+c4 = lean c3 fine by=0.05
+flat0 = flat 0.32
+stone1 = lean flat0 c4 by=0.42
+j0 = lean flat0 wave by=0.10
+j1 = lean j0 fine by=0.10
+j2 = lean j1 half by=@joint(-0.50,0.15) mid=0
+grit = pebbles tall x=70 y=70 salt=8 many=60 size=0.9 thin=0.8
+j3 = lean j2 grit by=0.05
+; cushions of moss
+cush = pebbles tall warp=fine x=60 y=60 salt=9 many=150 size=1.0 thin=0.95 bend=0.001
+m0 = lean lie wave by=0.7
+where = rise m0 from=@moss(0.99,0.20) to=@moss(1.0,0.60)
+mh = lean j2 cush by=0.14
+joint = mix j3 mh where
+s5 = lean stone1 lie by=0.12
+j5 = lean joint lie by=0.12
+height = max s5 j5
+near = hollow near gain=4
+hol = hollow mid gain=2
+wide = hollow wide gain=1
+stone = over s5 j5 soft=0.015
+t0 = lean half id by=@vary(0.1,0.8)
+t1 = lean t0 fine by=0.5
+t2 = lean t1 dust by=0.3
+t3 = lean t2 chip by=0.3 mid=0.3
+t4 = lean t3 wide by=-0.7
+tone = lean t4 near by=-0.4
+other = bands id id lines=17 saw=1
+warm0 = rise other from=0.62 to=0.63
+warm = times warm0 stone
+e1 = lean half dust by=0.6
+e2 = lean e1 fine by=0.6
+e3 = lean e2 hol by=-0.6
+d0 = lean hol fine by=0.6
+d1 = lean d0 lie by=0.5
+dirt = rise d1 from=@dirt(0.99,0.25) to=@dirt(1.0,0.95)
+free = turn stone
+green0 = times where free
+g1 = lean cush dust by=0.6
+g2 = lean g1 lie by=0.6
+layer - e3 $earth $sand rough=0.97,0.93
+layer stone tone $dark_stone $stone rough=0.80,0.62
+layer warm tone $dark_stone $warm_stone rough=0.80,0.62
+layer dirt e3 $earth $sand rough=0.96,0.93
+layer green0 g2 $moss $light_moss rough=0.98,0.95
+end height deep=7000 wide=1500 sky=1.0

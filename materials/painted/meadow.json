@@ -1,0 +1,7 @@
+{
+  "family": "brush",
+  "seed": 3,
+  "tile": 4,
+  "set": {"patches": 150, "edge": 170, "specks": 30},
+  "colours": ["6dab42", "7dbb4a", "92c955", "c9e07c"]
+}

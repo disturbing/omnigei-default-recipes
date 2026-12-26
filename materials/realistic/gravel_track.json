@@ -1,0 +1,7 @@
+{
+  "family": "gravel",
+  "seed": 9,
+  "tile": 1.8,
+  "set": {"large": 40, "middle": 90, "small": 190, "cover": 200, "dust": 150, "vary": 120, "undulate": 170},
+  "colours": ["4a3c2c", "9c8a6c", "6a6152", "a99d88", "9a7c58", "cfc6b2", "b59f7a"]
+}

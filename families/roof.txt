@@ -1,0 +1,65 @@
+; Slates or tiles in rows, each lying on the one below, with chipped edges, lichen and moss.
+sliders columns=140 rows=130 uneven=90 split=120 curved=0 chipped=110 lichen=70 moss=30 vary=150
+colours dark_slate=33383f slate=69727c odd_slate=5d5560 pale_slate=8f979d gap=15161a lichen=a9ab90 moss=525f28
+half = flat 0.5
+lie = grain layers=5 x=2 y=2 salt=1 keep=0.58
+warp = grain layers=4 x=14 y=14 salt=2 keep=0.6
+fine = grain layers=4 x=60 y=60 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+edge = split edge warp=warp x=@columns(3,12) y=@rows(3,14) salt=5 jitter=@uneven(0.0,0.45) shift=0.5 bend=@chipped(0.0005,0.006) corner=2
+id = split id warp=warp x=@columns(3,12) y=@rows(3,14) salt=5 jitter=@uneven(0.0,0.45) shift=0.5 bend=@chipped(0.0005,0.006) corner=2
+ax = split across warp=warp x=@columns(3,12) y=@rows(3,14) salt=5 jitter=@uneven(0.0,0.45) shift=0.5 bend=@chipped(0.0005,0.006) corner=2
+dn = split down warp=warp x=@columns(3,12) y=@rows(3,14) salt=5 jitter=@uneven(0.0,0.45) shift=0.5 bend=@chipped(0.0005,0.006) corner=2
+tilt = slope ax dn id tilt=2500 salt=6
+; the lower end of each lies on top, so it stands out
+h1 = flat 0.30
+h2 = lean h1 dn by=0.42 mid=0
+h3 = lean h2 id by=@uneven(0.02,0.14)
+h4 = lean h3 tilt by=@uneven(0.05,0.35)
+arch0 = ridge ax
+arch1 = rise arch0 from=0.0 to=1.0
+h5 = lean h4 arch1 by=@curved(0.0,0.36)
+; leaves of slate that came off in steps
+flake = grain layers=5 by=id x=6 y=9 salt=7 keep=0.55
+fl1 = rise flake from=0.44 to=0.46
+fl2 = rise flake from=0.57 to=0.585
+fl3 = lean fl1 fl2 by=0.5 mid=0
+h6 = lean h5 fl3 by=@split(0.0,0.09)
+h7 = lean h6 flake by=@split(0.02,0.10)
+h8 = lean h7 fine by=0.035
+solid = rise edge from=0.004 to=0.035
+gapped = turn solid
+height = lean h8 gapped by=-0.30 mid=0
+near = hollow near gain=4
+hol = hollow mid gain=2.5
+wide = hollow wide gain=1.5
+t1 = lean half id by=@vary(0.1,0.85)
+t2 = lean t1 flake by=0.45
+t3 = lean t2 fine by=0.35
+t4 = lean t3 dust by=0.25
+t5 = lean t4 hol by=-0.5
+tone = lean t5 lie by=0.35
+other = bands id id lines=17 saw=1
+odd = rise other from=0.80 to=0.81
+p1 = turn other
+pale = rise p1 from=0.92 to=0.93
+ln = pebbles edge warp=fine x=20 y=20 salt=8 many=110 size=0.8 thin=0.9 bend=0.004
+l1 = lean lie warp by=0.6
+l3 = rise l1 from=@lichen(0.99,0.35) to=@lichen(1.0,0.75)
+l4 = lean ln fine by=0.9
+l5 = rise l4 from=0.12 to=0.45
+lich = times l5 l3
+m1 = lean hol lie by=0.8
+m2 = lean m1 fine by=0.7
+mossy = rise m2 from=@moss(0.99,0.42) to=@moss(1.0,0.60)
+mt = lean fine dust by=0.7
+run = grain layers=3 by=id x=30 y=2 salt=9 keep=0.6
+r1 = rise run from=0.55 to=0.95
+layer - tone $dark_slate $slate rough=0.72,0.52
+layer odd tone $dark_slate $odd_slate rough=0.72,0.55
+layer pale tone $slate $pale_slate rough=0.75,0.6
+layer r1 tone $dark_slate $dark_slate rough=0.7,0.6
+layer lich mt $slate $lichen rough=0.95,0.93
+layer mossy mt $gap $moss rough=0.98,0.96
+layer gapped half $gap $gap rough=0.95,0.95
+end height deep=3800 wide=1600 sky=1.0

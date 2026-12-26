@@ -1,0 +1,92 @@
+{
+ "title": "Red rocks",
+ "look": "canyon",
+ "seed": 19,
+ "start": 10,
+ "materials": {
+  "needles": "realistic/forest_floor",
+  "moss": "realistic/dry_soil",
+  "meadow": "realistic/meadow_ground",
+  "leaf_litter": "realistic/leaf_litter",
+  "pebbles": "realistic/pebbles",
+  "cliff": "realistic/banded_cliff",
+  "cliff_mossy": "realistic/banded_cliff",
+  "mud": "realistic/mud",
+  "dry_soil": "realistic/dry_soil",
+  "red_soil": "realistic/red_soil",
+  "cliff_dry": "realistic/banded_cliff",
+  "sand": "realistic/sand",
+  "dirt_road": "realistic/gravel_track",
+  "cobbles": "realistic/cobbles",
+  "snow": "realistic/snow"
+ },
+ "ground": {
+  "needles": {"tint": [1.4, 1.1, 0.8]},
+  "moss": {"tint": [1.7, 1.1, 0.6]},
+  "meadow": {"tint": [2.6, 1.5, 0.7]},
+  "leaf_litter": {"tint": [1.4, 1, 0.8]},
+  "pebbles": {"tint": [1.6, 1.05, 0.75]},
+  "cliff": {"tint": [1.75, 1.05, 0.7]},
+  "cliff_mossy": {"tint": [1.6, 0.95, 0.65]},
+  "dry_soil": {"tint": [1.6, 0.95, 0.6]},
+  "red_soil": {"tint": [2.0, 1.1, 0.65]},
+  "cliff_dry": {"tint": [1.75, 1.05, 0.7]},
+  "sand": {"tint": [1.5, 1.05, 0.75]}
+ },
+ "world": {
+  "island": {"rise": 20},
+  "ranges": [
+   {
+    "at": [650, 700],
+    "long": 200,
+    "wide": 200,
+    "turn": 20,
+    "high": 150,
+    "flat": 100,
+    "rough": 10,
+    "scale": 200
+   },
+   {
+    "at": [1400, 820],
+    "long": 240,
+    "wide": 240,
+    "turn": 140,
+    "high": 170,
+    "flat": 100,
+    "rough": 10,
+    "scale": 240
+   },
+   {
+    "at": [980, 1480],
+    "long": 190,
+    "wide": 190,
+    "turn": 0,
+    "high": 130,
+    "flat": 100,
+    "rough": 15,
+    "scale": 220
+   }
+  ],
+  "climate": {"rain": 8, "warm": 90},
+  "rocks": [
+   {"name": "cap", "like": "mesa", "hard": 95, "cliff": 74, "scree": 34, "streams": 600, "gullies": 15, "joints": 60, "beds": 80}
+  ],
+  "regions": [
+   {
+    "rock": "cap",
+    "at": [650, 700],
+    "radius": 420
+   },
+   {
+    "rock": "cap",
+    "at": [1400, 820],
+    "radius": 420
+   },
+   {
+    "rock": "cap",
+    "at": [980, 1480],
+    "radius": 420
+   }
+  ]
+ }
+}

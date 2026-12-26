@@ -1,0 +1,102 @@
+; What trees drop: leaves, needles, twigs and cones' scales on dark earth, with moss between.
+sliders leaves=150 fresh=40 needles=80 twigs=70 moss=30 curl=140
+colours earth=1f1710 light_earth=4a3826 old_leaf=4a3421 leaf=8a5f35 fresh_leaf=b9853f needle=6d4a2c light_needle=a07848 twig=3d3127 bark=7b6b58 moss=3a4a1c light_moss=74853a
+half = flat 0.5
+lie = grain layers=5 x=2 y=2 salt=1 keep=0.6
+mid = grain layers=4 x=8 y=8 salt=2 keep=0.6
+fine = grain layers=4 x=55 y=55 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+g1 = lean half lie by=0.35
+g2 = lean g1 mid by=0.16
+crumb = shards tall warp=fine x=60 y=60 salt=5 many=130 size=0.95 thin=0.6 bend=0.002
+g3 = lean g2 crumb by=0.10
+ground = lean g3 fine by=0.06
+; leaves: two layers of each size, cupped along the rib
+a0 = litter tall warp=mid x=9 y=9 salt=11 many=@leaves(0,130) size=0.75 thin=0.55 bend=0.012
+ai = litter id warp=mid x=9 y=9 salt=11 many=@leaves(0,130) size=0.75 thin=0.55 bend=0.012
+ax = litter across warp=mid x=9 y=9 salt=11 many=@leaves(0,130) size=0.75 thin=0.55 bend=0.012
+al = litter along warp=mid x=9 y=9 salt=11 many=@leaves(0,130) size=0.75 thin=0.55 bend=0.012
+b0 = litter tall warp=mid x=15 y=15 salt=12 many=@leaves(0,150) size=0.8 thin=0.5 bend=0.010
+bi = litter id warp=mid x=15 y=15 salt=12 many=@leaves(0,150) size=0.8 thin=0.5 bend=0.010
+bx = litter across warp=mid x=15 y=15 salt=12 many=@leaves(0,150) size=0.8 thin=0.5 bend=0.010
+bl = litter along warp=mid x=15 y=15 salt=12 many=@leaves(0,150) size=0.8 thin=0.5 bend=0.010
+ah0 = lean g2 a0 by=0.26 mid=0.05
+bh0 = lean g2 b0 by=0.22 mid=0.05
+ab = over ah0 bh0 soft=0.003
+x = mix bx ax ab
+l = mix bl al ab
+id = mix bi ai ab
+top = max a0 b0
+on0 = rise top from=0.0 to=0.10
+lh0 = max ah0 bh0
+cup0 = ridge x
+cup = turn cup0
+cupped = times cup on0
+lh1 = lean lh0 cupped by=@curl(0.0,0.12) mid=0
+crisp = grain layers=3 by=id x=30 y=30 salt=13 keep=0.7
+lh = lean lh1 crisp by=@curl(0.01,0.05)
+; needles in two sizes
+n0 = litter tall x=16 y=16 salt=14 many=@needles(0,255) size=0.95 thin=0.022
+ni = litter id x=16 y=16 salt=14 many=@needles(0,255) size=0.95 thin=0.022
+n1 = litter tall x=24 y=24 salt=15 many=@needles(0,255) size=0.95 thin=0.03
+nj = litter id x=24 y=24 salt=15 many=@needles(0,255) size=0.95 thin=0.03
+nh0 = lean g2 n0 by=0.20 mid=0.06
+nh1 = lean g2 n1 by=0.15 mid=0.06
+nh = max nh0 nh1
+nn = over nh0 nh1 soft=0.003
+nid = mix nj ni nn
+t0 = litter tall warp=mid x=4 y=4 salt=16 many=@twigs(0,60) size=0.95 thin=0.035 bend=0.05
+tx = litter across warp=mid x=4 y=4 salt=16 many=@twigs(0,60) size=0.95 thin=0.035 bend=0.05
+te = litter edge warp=mid x=4 y=4 salt=16 many=@twigs(0,60) size=0.95 thin=0.035 bend=0.05
+tround = rise te from=0.0 to=0.8
+th0 = lean g2 tround by=0.36 mid=0.12
+; cushions of moss
+cush = pebbles tall warp=fine x=48 y=48 salt=17 many=160 size=1.0 thin=0.95 bend=0.003
+mw0 = lean lie mid by=0.7
+mw = rise mw0 from=@moss(0.99,0.25) to=@moss(1.0,0.55)
+mh0 = lean g2 cush by=0.13
+mh1 = lean mh0 mw by=0.5 mid=0.75
+u1 = max ground mh1
+u2 = max nh lh
+u3 = max u1 u2
+height = max u3 th0
+near = hollow near gain=2.5
+hol = hollow mid gain=1.6
+wide = hollow wide gain=1
+isneedle = over nh lh soft=0.004
+leafy = over u2 u1 soft=0.006
+twig = over th0 u3 soft=0.006
+e1 = lean half fine by=0.7
+e2 = lean e1 crumb by=0.4
+e3 = lean e2 hol by=-0.8
+v0 = ridge x
+v1 = rise v0 from=0.90 to=1.0
+side = bands l v0 lines=9 weight=2
+s1 = lean half id by=0.6
+s2 = lean s1 crisp by=0.5
+s3 = lean s2 v1 by=0.25 mid=0
+s4 = lean s3 side by=0.12
+s5 = lean s4 hol by=-0.9
+ltone = lean s5 near by=-0.4
+other = bands id id lines=19 saw=1
+fr = rise other from=@fresh(0.99,0.1) to=@fresh(1.0,0.2)
+nt1 = lean half nid by=0.8
+nt2 = lean nt1 hol by=-1.0
+ntone = lean nt2 near by=-0.4
+islea0 = turn isneedle
+islea = times islea0 leafy
+isne = times isneedle leafy
+freshly = times fr islea
+gr0 = over mh1 ground soft=0.01
+gr1 = turn leafy
+gr2 = times gr0 gr1
+green = times gr2 mw
+gt = lean cush dust by=0.7
+tt = lean fine tround by=0.4
+layer - e3 $earth $light_earth rough=0.97,0.95
+layer green gt $moss $light_moss rough=0.98,0.96
+layer isne ntone $needle $light_needle rough=0.90,0.80
+layer islea ltone $old_leaf $leaf rough=0.88,0.68
+layer freshly ltone $leaf $fresh_leaf rough=0.75,0.6
+layer twig tt $twig $bark rough=0.95,0.88
+end height deep=4200 wide=1000 sky=1.0

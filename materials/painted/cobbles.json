@@ -1,0 +1,5 @@
+{
+  "like": "realistic/cobbles",
+  "set": {"worn": 220, "vary": 90, "moss": 110, "dirt": 0},
+  "colours": ["8a86a0", "c6c1cf", "d0a98c", "8a6a50", "b08e68", "5f9a3c", "a5d65e"]
+}

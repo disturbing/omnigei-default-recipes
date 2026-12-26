@@ -1,0 +1,62 @@
+; Iron plate under its oxide.
+sliders cover=236 pits=110 scale=120 fresh=70 film=128 polish=60 streak=120
+colours iron=6d6a6c film=5e4840 dark_oxide=2f1d1a oxide=74432f fresh_oxide=a9683f
+low = grain layers=6 x=4 y=4 salt=1 keep=0.62
+grit = grain layers=4 x=50 y=50 salt=2 keep=0.75
+dust = grain layers=2 x=230 y=230 salt=3 keep=0.8
+run = grain layers=3 x=26 y=2 salt=4 keep=0.6
+half = flat 0.5
+f1 = lean low grit by=0.62
+f2 = lean f1 dust by=0.18
+f3 = lean f2 run by=@streak(0.0,0.9)
+where = rank f3
+; the share of the plate that is rust is nearly the slider's
+lim = flat @cover(0.98,0.0)
+rust = over where lim soft=0.17 off=-0.05
+near = over where lim soft=0.45 off=-0.38
+; plates of scale that end in broken steps
+s1 = grain layers=5 x=7 y=7 salt=5 keep=0.6
+s2 = lean s1 grit by=0.35
+stepa = rise s2 from=0.50 to=0.515
+stepb = rise s2 from=0.62 to=0.632
+steps = mix stepa half half
+steps2 = lean steps stepb by=0.5 mid=0
+scale = times steps2 rust
+; pits of two sizes
+pa = cells near warp=grit x=34 y=34 salt=6 jitter=0.95 bend=0.008
+ia = cells id warp=grit x=34 y=34 salt=6 jitter=0.95 bend=0.008
+pb = cells near warp=dust x=90 y=90 salt=7 jitter=0.95 bend=0.002
+ib = cells id warp=dust x=90 y=90 salt=7 jitter=0.95 bend=0.002
+ra = lean ia low by=0.9
+ina = over ra pa soft=0.55 off=@pits(0.5,0.40)
+rb = lean ib low by=1.1
+inb = over rb pb soft=0.6 off=@pits(0.5,0.5)
+pit = max ina inb
+pits = times pit rust
+hue = grain layers=5 x=5 y=3 salt=8 keep=0.7
+t1 = lean half hue by=1.0
+t2 = lean t1 grit by=1.0
+t3 = lean t2 dust by=0.8
+t4 = lean t3 scale by=-0.25 mid=0
+tone = lean t4 run by=@streak(0.0,0.5)
+fr1 = lean s1 grit by=1.0
+fr2 = rise fr1 from=@fresh(0.97,0.36) to=@fresh(1.0,0.72)
+fresh = times fr2 rust
+bloom = lean near dust by=0.9
+film = times bloom near
+; height: the oxide is thicker than the iron that it ate
+h0 = flat 0.40
+h1 = lean h0 near by=0.08 mid=0
+h2 = lean h1 grit by=0.10
+rough = mix half dust rust
+h3 = lean h2 rough by=0.42
+rg = mix half grit rust
+h4 = lean h3 rg by=0.45
+h5 = lean h4 scale by=@scale(0.0,0.35) mid=0
+height = lean h5 pits by=-0.45 mid=0
+bare = lean dust run by=0.5
+layer - bare $iron #b9b6b0 rough=@polish(0.62,0.30),@polish(0.5,0.2) metal=1.0 shade=half,0
+layer film tone $film $film rough=0.6,0.5 metal=0.25 shade=half,0
+layer rust tone $dark_oxide $oxide rough=0.93,0.80 metal=0 shade=pits,0.35
+layer fresh tone $oxide $fresh_oxide rough=0.96,0.9 metal=0 shade=pits,0.3
+end height deep=110 wide=300 sky=0.7

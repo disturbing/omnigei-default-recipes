@@ -1,0 +1,71 @@
+; Ground under a meadow: short grass of many blades, old straw, small leaves and earth between.
+sliders grass=190 tall=130 dry=70 leaves=60 earth=50 patches=130 lush=120
+colours earth=3a2c1d light_earth=6a543a dark_grass=2c3a14 grass=63792c light_grass=95a24c straw=a8965e leaf=42581f light_leaf=7c9246
+half = flat 0.5
+lie = grain layers=5 x=2 y=2 salt=1 keep=0.6
+mid = grain layers=4 x=9 y=9 salt=2 keep=0.6
+fine = grain layers=3 x=70 y=70 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+g1 = lean half lie by=0.35
+g2 = lean g1 mid by=0.20
+g3 = lean g2 fine by=0.10
+clod = pebbles tall warp=fine x=60 y=60 salt=5 many=90 size=0.9 thin=0.8 bend=0.002
+ground = lean g3 clod by=0.10
+; blades in three layers. Each has a number that says which lies on top
+a0 = litter tall x=26 y=26 salt=11 many=@grass(0,190) size=@tall(0.6,1.0) thin=0.075
+ai = litter id x=26 y=26 salt=11 many=@grass(0,190) size=@tall(0.6,1.0) thin=0.075
+aa = litter along x=26 y=26 salt=11 many=@grass(0,190) size=@tall(0.6,1.0) thin=0.075
+b0 = litter tall x=38 y=38 salt=12 many=@grass(0,190) size=@tall(0.6,1.0) thin=0.085
+bi = litter id x=38 y=38 salt=12 many=@grass(0,190) size=@tall(0.6,1.0) thin=0.085
+c0 = litter tall x=52 y=52 salt=13 many=@grass(0,170) size=@tall(0.6,1.0) thin=0.10
+ci = litter id x=52 y=52 salt=13 many=@grass(0,170) size=@tall(0.6,1.0) thin=0.10
+; the sward is thinner in places
+thick0 = lean lie mid by=0.8
+thick = rise thick0 from=@earth(0.0,0.42) to=@earth(0.05,0.62)
+ah0 = times a0 thick
+bh0 = times b0 thick
+ah = lean g2 ah0 by=0.44 mid=0.08
+bh = lean g2 bh0 by=0.33 mid=0.06
+ch = lean g2 c0 by=0.20 mid=0.05
+; clover and other small leaves
+l0 = litter tall warp=mid x=20 y=20 salt=14 many=@leaves(0,150) size=0.32 thin=0.8 bend=0.01
+li = litter id warp=mid x=20 y=20 salt=14 many=@leaves(0,150) size=0.32 thin=0.8 bend=0.01
+lx = litter across warp=mid x=20 y=20 salt=14 many=@leaves(0,150) size=0.32 thin=0.8 bend=0.01
+lh = lean g2 l0 by=0.38 mid=0.08
+m1 = max ah bh
+m2 = max m1 ch
+m3 = max m2 lh
+height = max m3 ground
+near = hollow near gain=2
+hol = hollow mid gain=1.5
+wide = hollow wide gain=1
+green = over m2 ground soft=0.02
+o1 = over ah bh soft=0.004
+o2 = over m1 ch soft=0.004
+i1 = mix bi ai o1
+id = mix ci i1 o2
+t1 = lean half id by=0.65
+t2 = lean t1 near by=-0.6
+t3 = lean t2 hol by=-0.9
+t4 = lean t3 lie by=@patches(0.0,0.45)
+tone = lean t4 fine by=0.25
+lt = rise tone from=@lush(0.45,0.70) to=1.0
+bright = times lt green
+other = bands id id lines=19 saw=1
+dr1 = lean other lie by=@patches(0.0,1.2)
+dr2 = rise dr1 from=@dry(0.99,0.30) to=@dry(1.0,0.36)
+dry = times dr2 green
+leafy = over lh m2 soft=0.005
+rib = ridge lx
+rib1 = rise rib from=0.85 to=1.0
+lt1 = lean half li by=0.6
+lt2 = lean lt1 rib1 by=0.5 mid=0
+lt3 = lean lt2 hol by=-0.8
+e1 = lean half fine by=0.7
+e2 = lean e1 hol by=-0.9
+layer - e2 $earth $light_earth rough=0.97,0.95
+layer green tone $dark_grass $grass rough=0.90,0.72
+layer bright lt $grass $light_grass rough=0.75,0.65
+layer dry tone $earth $straw rough=0.92,0.85
+layer leafy lt3 $leaf $light_leaf rough=0.75,0.6
+end height deep=4500 wide=1200 sky=1.0

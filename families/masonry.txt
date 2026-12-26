@@ -1,0 +1,70 @@
+; Blocks in courses with mortar.
+sliders columns=85 rows=109 uneven=12 bond=0 joint=110 round=45 relief=30 odd=90 bloom=60
+colours dark_mortar=837a6b light_mortar=b4aa98 dark_block=67382b light_block=9d5a44 odd_block=4a302a bloom=c6bbac
+warp = grain layers=3 x=9 y=9 salt=1 keep=0.6
+wob = grain layers=2 x=16 y=16 salt=2 keep=0.6
+bent = lean warp wob by=0.8
+edge0 = split edge warp=bent corner=@round(6,50) x=@columns(2,8) y=@rows(3,24) salt=3 jitter=@uneven(0.04,0.75) shift=@bond(32768,65535) bend=@round(0.0006,0.0145)
+id0 = split id warp=bent x=@columns(2,8) y=@rows(3,24) salt=3 jitter=@uneven(0.04,0.75) shift=@bond(32768,65535) bend=@round(0.0006,0.0145)
+ax0 = split across warp=bent x=@columns(2,8) y=@rows(3,24) salt=3 jitter=@uneven(0.04,0.75) shift=@bond(32768,65535) bend=@round(0.0006,0.0145)
+dn0 = split down warp=bent x=@columns(2,8) y=@rows(3,24) salt=3 jitter=@uneven(0.04,0.75) shift=@bond(32768,65535) bend=@round(0.0006,0.0145)
+; some blocks are two, one over the other or side by side
+two = rise id0 from=@uneven(0.995,0.45) to=@uneven(1.0,0.46)
+turned = bands id0 id0 lines=9 saw=1
+beside = rise turned from=0.68 to=0.69
+axis = mix dn0 ax0 beside
+ridge = ridge axis
+mid = turn ridge
+midway = lean mid bent by=@round(0.0,0.10)
+none = turn two
+far = max midway none
+edge = min edge0 far
+upper = rise axis from=0.499 to=0.501
+part = times upper two
+id = lean turned part by=0.31 mid=0
+; the face: planes that were broken off, then grain
+crag = grain layers=5 by=id x=8 y=8 salt=4 keep=0.5
+facet = cells id warp=crag x=9 y=9 salt=5 jitter=0.95 bend=0.035
+fx = cells across warp=crag x=9 y=9 salt=5 jitter=0.95 bend=0.035
+fy = cells down warp=crag x=9 y=9 salt=5 jitter=0.95 bend=0.035
+plane = slope fx fy facet tilt=14000 salt=6
+tilt = slope ax0 dn0 id tilt=5000 salt=7
+fine = grain layers=3 by=id x=110 y=110 salt=8 keep=0.7
+sand = grain layers=2 x=240 y=240 salt=9 keep=0.8
+pd = cells near warp=fine x=46 y=46 salt=10 jitter=0.9 bend=0.006
+pid = cells id warp=fine x=46 y=46 salt=10 jitter=0.9 bend=0.006
+pon = rise pid from=0.80 to=0.97
+pin = rise pd from=3000 to=12000
+pout = turn pin
+pit = times pout pon
+rim = rise edge from=@joint(200,7000) to=@round(4500,17000)
+half = flat 0.5
+c0 = flat 0.68
+b1 = lean c0 tilt by=@relief(0.05,0.55)
+b2 = lean b1 plane by=@relief(0.0,1.15)
+b3 = lean b2 crag by=@relief(0.14,0.42)
+b4 = lean b3 fine by=0.07
+b5 = lean b4 pit by=-0.10 mid=0
+b6 = lean b5 id by=0.12
+block = times b6 rim
+m0 = flat 0.24
+m1 = lean m0 wob by=0.16
+mortar = lean m1 sand by=0.14
+on = over block mortar soft=0.035
+height = max block mortar
+t1 = lean half crag by=0.7
+t2 = lean t1 fine by=0.6
+t3 = lean t2 id by=0.5
+tone = lean t3 sand by=0.35
+mt = lean sand wob by=0.6
+
+odd = rise id from=@odd(0.99,0.35) to=@odd(1.0,0.65)
+onodd = times odd on
+bl = lean warp sand by=0.5
+bloom = rise bl from=@bloom(0.98,0.40) to=@bloom(1.0,0.78)
+bloomed = times bloom fine
+layer - mt $dark_mortar $light_mortar rough=0.96,0.92 metal=0 shade=half,0
+layer on tone $dark_block $light_block rough=0.93,0.78 metal=0 shade=pit,0.35
+layer onodd tone $odd_block $light_block rough=0.92,0.8 metal=0 shade=pit,0.55
+layer bloomed half $bloom $bloom rough=0.95,0.95 metal=0 shade=half,0
+end height deep=@relief(800,4300) wide=900 sky=0.95

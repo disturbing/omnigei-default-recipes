@@ -1,0 +1,7 @@
+{
+  "family": "brush",
+  "seed": 5,
+  "tile": 5,
+  "set": {"strokes": 60, "specks": 25, "edge": 220},
+  "colours": ["d3e2f5", "e3eefb", "f1f7ff", "ffffff"]
+}

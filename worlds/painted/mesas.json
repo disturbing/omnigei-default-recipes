@@ -1,0 +1,41 @@
+{
+ "title": "Storybook mesas",
+ "look": "storybook",
+ "seed": 27,
+ "materials": {
+  "meadow": "painted/meadow",
+  "cliff": "painted/cliff",
+  "cliff_mossy": "painted/cliff",
+  "sand": "painted/sand",
+  "snow": "painted/snow",
+  "cobbles": "painted/cobbles",
+  "dirt_road": "painted/woven_path"
+ },
+ "world": {
+  "like": "canyon",
+  "hills": {"high": 10, "layers": 2},
+  "climate": {"rain": 45, "warm": 60},
+  "ranges": [
+   {
+    "at": [700, 800],
+    "long": 420,
+    "wide": 320,
+    "turn": 30,
+    "high": 140,
+    "flat": 100,
+    "rough": 10,
+    "scale": 260
+   },
+   {
+    "at": [1400, 1150],
+    "long": 420,
+    "wide": 300,
+    "turn": 120,
+    "high": 110,
+    "flat": 100,
+    "rough": 10,
+    "scale": 260
+   }
+  ]
+ }
+}

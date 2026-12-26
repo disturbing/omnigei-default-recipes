@@ -1,0 +1,7 @@
+{
+  "family": "zinc",
+  "seed": 4,
+  "tile": 0.6,
+  "set": {"size": 110, "contrast": 190, "dull": 60, "bloom": 20, "wave": 90, "scratch": 90, "rust": 0},
+  "colours": ["6f757b", "c3c9cd", "71787d", "a2a9ad", "c9cbc9", "6b3a1c"]
+}

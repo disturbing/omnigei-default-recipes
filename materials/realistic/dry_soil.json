@@ -1,0 +1,6 @@
+{
+  "like": "realistic/soil",
+  "seed": 17,
+  "set": {"cracks": 230, "damp": 0, "dust": 120, "clods": 40, "roots": 20, "gravel": 40},
+  "colours": ["5d4a35", "97805f", "b59e78"]
+}

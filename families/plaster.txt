@@ -1,0 +1,68 @@
+; Plaster on a wall: strokes of the float, hair cracks, damp from below and patches where it fell off the stone.
+sliders strokes=110 grit=110 cracks=70 damp=50 fallen=0 stain=60 vary=90
+colours plaster=bfb196 light_plaster=e2d8c2 damp=9a8e78 under=8a7b68 dark_under=5d5144 stain=7b6c55
+half = flat 0.5
+lie = grain layers=5 x=2 y=2 salt=1 keep=0.58
+warp = grain layers=4 x=5 y=5 salt=2 keep=0.55
+fine = grain layers=4 x=70 y=70 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+; the float leaves arcs: noise that is turned in each patch
+ci = cells id warp=warp x=5 y=5 salt=5 jitter=0.95 bend=0.05
+cx = cells across warp=warp x=5 y=5 salt=5 jitter=0.95 bend=0.05
+cy = cells down warp=warp x=5 y=5 salt=5 jitter=0.95 bend=0.05
+ce = cells edge warp=warp x=5 y=5 salt=5 jitter=0.95 bend=0.05
+arc = facet cx cy ci x=2 y=26 salt=6
+soft = rise ce from=0.0 to=0.35
+arcs0 = mix half arc soft
+tilt = slope cx cy ci tilt=1800 salt=7
+h1 = lean half lie by=0.35
+h2 = lean h1 warp by=0.12
+h3 = lean h2 tilt by=@strokes(0.0,0.35)
+h4 = lean h3 arcs0 by=@strokes(0.0,0.30)
+gr = pebbles tall x=170 y=170 salt=8 many=110 size=0.95 thin=0.85
+h5 = lean h4 gr by=@grit(0.0,0.10) mid=0.2
+h6 = lean h5 fine by=0.05
+; hair cracks between large plates, only in places
+pe = cells edge warp=warp x=4 y=4 salt=9 jitter=0.95 bend=0.012
+p1 = rise pe from=0.0 to=0.007
+p2 = turn p1
+pw = lean warp fine by=0.3
+p3 = rise pw from=@cracks(0.98,0.0) to=@cracks(1.0,0.65)
+crack = times p2 p3
+h7 = lean h6 crack by=-0.12 mid=0
+; where it fell off
+f1 = lean lie warp by=0.35
+f2 = lean f1 fine by=0.12
+off = rise f2 from=@fallen(0.99,0.55) to=@fallen(1.0,0.565)
+near0 = rise f2 from=@fallen(0.98,0.49) to=@fallen(1.0,0.57)
+rough = ragged layers=5 x=9 y=9 salt=10 keep=0.6
+u1 = lean half rough by=0.30 mid=0.3
+u2 = lean u1 fine by=0.12
+low = lean u2 half by=-0.60 mid=0
+height = mix h7 low off
+near = hollow near gain=4
+hol = hollow mid gain=4
+wide = hollow wide gain=2
+t1 = lean half lie by=@vary(0.1,0.6)
+t2 = lean t1 warp by=@vary(0.2,0.9)
+t3 = lean t2 arcs0 by=0.35
+t4 = lean t3 hol by=-0.5
+t5 = lean t4 fine by=0.35
+tone = lean t5 dust by=0.3
+run = grain layers=4 x=26 y=2 salt=11 keep=0.65
+s1 = lean run lie by=0.35
+s2 = lean s1 fine by=0.3
+st = rise s2 from=@stain(0.98,0.35) to=@stain(1.0,1.0)
+d1 = lean warp lie by=0.8
+d2 = lean d1 hol by=0.4
+wet = rise d2 from=@damp(0.98,0.35) to=@damp(1.0,0.95)
+ut = lean half rough by=0.6 mid=0.3
+ut2 = lean ut fine by=0.6
+ut3 = lean ut2 hol by=-0.6
+layer - tone $plaster $light_plaster rough=0.94,0.86
+layer wet tone $damp $plaster rough=0.90,0.90
+layer st tone $stain $plaster rough=0.92,0.92
+layer near0 tone $damp $light_plaster rough=0.95,0.95
+layer crack half $under $dark_under rough=0.95,0.95
+layer off ut3 $dark_under $under rough=0.95,0.9
+end height deep=1100 wide=2000 sky=1.0

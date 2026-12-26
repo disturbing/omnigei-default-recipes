@@ -1,0 +1,24 @@
+; Paint laid on with a broad brush: a few flat tones with soft edges, some strokes, and no small detail.
+sliders patches=128 strokes=110 relief=90 specks=60 edge=90
+colours deep=5f9a3c main=7dbb4a light=a5d65e speck=d8ec8a
+half = flat 0.5
+wave = grain layers=2 x=3 y=3 salt=1 keep=0.4
+blot = grain layers=3 warp=wave x=4 y=4 salt=2 keep=0.45 bend=0.03 bendy=0.03
+blot2 = grain layers=3 warp=wave x=7 y=7 salt=3 keep=0.45 bend=0.02 bendy=0.02
+; strokes lie over each other like leaves
+s0 = litter tall warp=wave x=7 y=7 salt=4 many=120 size=0.95 thin=0.30 bend=0.02
+si = litter id warp=wave x=7 y=7 salt=4 many=120 size=0.95 thin=0.30 bend=0.02
+se = litter edge warp=wave x=7 y=7 salt=4 many=120 size=0.95 thin=0.30 bend=0.02
+b1 = lean blot si by=@strokes(0.0,0.45)
+b2 = lean blot2 si by=@strokes(0.0,-0.45)
+low = rise b1 from=@patches(0.70,0.42) to=@edge(0.71,0.95)
+high = rise b2 from=0.56 to=@edge(0.58,0.80)
+p0 = pebbles edge x=13 y=13 salt=5 many=@specks(0,40) size=0.16 thin=0.8
+speck = rise p0 from=0.0 to=0.25
+h1 = lean half wave by=0.35
+h2 = lean h1 s0 by=@relief(0.0,0.35)
+height = lean h2 speck by=0.06 mid=0
+layer - low $deep $main rough=0.95,0.92
+layer high half $light $light rough=0.90,0.90
+layer speck half $speck $speck rough=0.85,0.85
+end height deep=2500 wide=2000 sky=0.7

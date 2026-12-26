@@ -1,0 +1,68 @@
+; Crushed stone: broken pieces of four sizes that lie over each other, with grit and earth between them.
+sliders large=120 middle=200 small=200 cover=170 dust=60 damp=30 vary=170 undulate=80
+colours earth=3d3226 grit=8f8574 dark_stone=55534f stone=a39e93 warm_stone=8c7256 pale_stone=c9c4b8 dust=a89c86
+half = flat 0.5
+lie = grain layers=4 x=2 y=2 salt=1 keep=0.55
+mid = grain layers=4 x=9 y=9 salt=2 keep=0.6
+fine = grain layers=3 x=90 y=90 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+g1 = lean half lie by=@undulate(0.05,0.7)
+g2 = lean g1 mid by=0.12
+b1 = shards tall warp=fine x=9 y=9 salt=21 many=@large(0,60) size=0.75 thin=0.78 bend=0.0012
+i1 = shards id warp=fine x=9 y=9 salt=21 many=@large(0,60) size=0.75 thin=0.78 bend=0.0012
+b2 = shards tall warp=fine x=21 y=21 salt=22 many=@middle(0,110) size=0.85 thin=0.78 bend=0.0008
+i2 = shards id warp=fine x=21 y=21 salt=22 many=@middle(0,110) size=0.85 thin=0.78 bend=0.0008
+b3 = shards tall x=48 y=48 salt=23 many=@small(0,130) size=0.9 thin=0.8
+i3 = shards id x=48 y=48 salt=23 many=@small(0,130) size=0.9 thin=0.8
+b4 = shards tall x=115 y=115 salt=24 many=@cover(20,120) size=0.95 thin=0.8
+i4 = shards id x=115 y=115 salt=24 many=@cover(20,120) size=0.95 thin=0.8
+r1 = lean g2 b1 by=0.42 mid=0.16
+r2 = lean g2 b2 by=0.25 mid=0.10
+r3 = lean g2 b3 by=0.13 mid=0.05
+r4 = lean g2 b4 by=0.06 mid=0.02
+g3 = lean g2 fine by=0.04
+m1 = max r1 r2
+m2 = max r3 r4
+m3 = max m1 m2
+h0 = max m3 g3
+height = lean h0 dust by=0.006
+o12 = over r1 r2 soft=0.003
+o34 = over r3 r4 soft=0.003
+o = over m1 m2 soft=0.003
+i12 = mix i2 i1 o12
+i34 = mix i4 i3 o34
+id = mix i34 i12 o
+near = hollow near gain=6
+hol = hollow mid gain=3
+wide = hollow wide gain=1.5
+stone0 = over m3 g3 soft=0.008
+deep = rise hol from=0.55 to=0.90
+clean = turn deep
+stone = times stone0 clean
+s0 = lean half id by=@vary(0.2,0.85)
+s1 = lean s0 fine by=0.35
+s2 = lean s1 near by=-0.5
+s3 = lean s2 wide by=-0.5
+tone = lean s3 dust by=0.25
+; which kind of stone a piece is, from other digits of its number
+other = bands id id lines=17 saw=1
+warm0 = rise other from=0.66 to=0.67
+warm = times warm0 stone
+p1 = turn other
+p2 = rise p1 from=0.91 to=0.92
+pale = times p2 stone
+e1 = lean half dust by=0.5
+e2 = lean e1 fine by=0.5
+e3 = lean e2 hol by=-0.8
+d0 = lean fine lie by=0.6
+d1 = lean d0 hol by=0.6
+dusty = rise d1 from=@dust(0.99,0.35) to=@dust(1.0,0.9)
+w0 = lean lie hol by=0.4
+wetness = rise w0 from=@damp(0.99,0.25) to=@damp(1.0,0.65)
+layer - e3 $earth $grit rough=0.97,0.93
+layer stone tone $dark_stone $stone rough=0.90,0.78
+layer warm tone $dark_stone $warm_stone rough=0.90,0.80
+layer pale tone $stone $pale_stone rough=0.88,0.75
+layer dusty e2 $grit $dust rough=0.97,0.95
+layer wetness tone $earth $dark_stone rough=0.35,0.6
+end height deep=4200 wide=1000 sky=1.0

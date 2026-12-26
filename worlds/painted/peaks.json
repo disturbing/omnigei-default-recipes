@@ -1,0 +1,43 @@
+{
+ "title": "Storybook peaks",
+ "look": "storybook",
+ "seed": 5,
+ "materials": {
+  "meadow": "painted/meadow",
+  "cliff": "painted/cliff",
+  "cliff_mossy": "painted/cliff",
+  "sand": "painted/sand",
+  "snow": "painted/snow",
+  "cobbles": "painted/cobbles",
+  "dirt_road": "painted/woven_path"
+ },
+ "world": {
+  "like": "alps",
+  "snow": 150,
+  "snow_cling": 40,
+  "island": {"radius": 80, "rise": 16, "coast": 40},
+  "hills": {"high": 20, "scale": 420, "layers": 2},
+  "ranges": [
+   {
+    "at": [1024, 760],
+    "long": 900,
+    "wide": 620,
+    "turn": 0,
+    "high": 260,
+    "rough": 60,
+    "scale": 300
+   }
+  ],
+  "rocks": [
+   {"name": "toy", "like": "alpine", "cliff": 50, "scree": 36, "joints": 10, "gullies": 25, "beds": 0}
+  ],
+  "regions": [
+   {
+    "rock": "toy",
+    "at": [1024, 760],
+    "radius": 620
+   }
+  ],
+  "climate": {"warm": 50, "rain": 60}
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "family": "litter",
+  "seed": 12,
+  "tile": 1.4,
+  "set": {"leaves": 230, "needles": 20, "twigs": 60, "moss": 10, "fresh": 70}
+}

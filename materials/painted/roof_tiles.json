@@ -1,0 +1,5 @@
+{
+  "like": "realistic/clay_tiles",
+  "set": {"lichen": 0, "moss": 0, "vary": 110},
+  "colours": ["b23c2c", "ef7450", "d9573f", "f59a68", "5a2030"]
+}

@@ -1,0 +1,51 @@
+; Sheet steel with zinc spangle.
+sliders size=110 contrast=190 dull=60 bloom=20 wave=90 scratch=90 rust=0
+colours dark_zinc=6f757b light_zinc=c3c9cd dark_patina=71787d light_patina=a2a9ad bloom=c9cbc9 rust=6b3a1c
+w1 = grain layers=3 x=22 y=22 salt=1 keep=0.55
+id = cells id warp=w1 x=@size(44,10) y=@size(44,10) salt=2 jitter=0.95 bend=0.006
+near = cells near warp=w1 x=@size(44,10) y=@size(44,10) salt=2 jitter=0.95 bend=0.006
+seam = cells edge warp=w1 x=@size(44,10) y=@size(44,10) salt=2 jitter=0.95 bend=0.006
+dx = cells across warp=w1 x=@size(44,10) y=@size(44,10) salt=2 jitter=0.95 bend=0.006
+dy = cells down warp=w1 x=@size(44,10) y=@size(44,10) salt=2 jitter=0.95 bend=0.006
+; ferns: ribs that run one way in each crystal
+fern = facet dx dy id x=1 y=6 salt=3
+fine = facet dx dy id x=1 y=20 salt=4
+dust = grain layers=3 x=120 y=120 salt=5 keep=0.7
+big = grain layers=5 x=4 y=4 salt=6 keep=0.55
+wave = grain layers=2 x=3 y=3 salt=7 keep=0.35
+half = flat 0.5
+sq = times id id
+c1 = lean half sq by=@contrast(0.05,0.85) mid=0.33
+rib = rise fern from=0.25 to=0.75
+c2 = lean c1 rib by=@contrast(0.1,0.55)
+c3 = lean c2 fine by=@contrast(0.05,0.8)
+tone = lean c3 big by=0.35
+d1 = lean big id by=0.35
+d2 = lean d1 dust by=0.4
+dull = rise d2 from=@dull(0.98,0.05) to=@dull(1.0,0.55)
+b1 = lean big dust by=0.8
+bloom = rise b1 from=@bloom(0.98,0.35) to=@bloom(1.0,0.95)
+s1 = grain layers=2 warp=w1 x=5 y=260 salt=8 keep=0.7 bend=0.05 bendy=0.09
+s2 = rise s1 from=0.80 to=0.90
+s3 = rise wave from=0.5 to=0.62
+sw = times s2 s3
+sl = flat @scratch(0.0,1.0)
+cut = times sw sl
+r1 = lean big dust by=0.7
+rust = rise r1 from=@rust(0.99,0.62) to=@rust(1.0,0.80)
+tilt = slope dx dy id tilt=2600 salt=9
+line = rise seam from=0 to=3000
+h1 = lean half wave by=@wave(0.0,1.1)
+h2 = lean h1 tilt by=@contrast(0.02,0.16)
+h3 = lean h2 rib by=@contrast(0.004,0.02)
+h4 = lean h3 fine by=0.006
+h5 = lean h4 line by=0.03 mid=0
+h6 = lean h5 bloom by=0.10 mid=0
+h7 = lean h6 dust by=0.015
+height = lean h7 cut by=-0.05 mid=0
+layer - tone $dark_zinc $light_zinc rough=0.42,0.24 metal=1.0 shade=half,0
+layer dull tone $dark_patina $light_patina rough=0.66,0.48 metal=0.45 shade=half,0
+layer bloom dust $bloom $bloom rough=0.95,0.9 metal=0 shade=half,0
+layer cut half #c9ccd0 #c9ccd0 rough=0.3,0.3 metal=1.0 shade=half,0
+layer rust dust $rust #b06a2c rough=0.93,0.9 metal=0 shade=half,0
+end height deep=60 wide=300 sky=0.5

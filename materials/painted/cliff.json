@@ -1,0 +1,6 @@
+{
+  "like": "realistic/grey_cliff",
+  "seed": 9,
+  "set": {"blocks": 230, "rough": 0, "cracks": 60, "stain": 0, "rust": 0, "lichen": 0, "vary": 160},
+  "colours": ["7a7391", "b9b2c9", "8f7f9c", "d4c6cf"]
+}

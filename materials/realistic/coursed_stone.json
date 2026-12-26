@@ -1,0 +1,7 @@
+{
+  "family": "masonry",
+  "seed": 11,
+  "tile": 1.6,
+  "set": {"columns": 70, "rows": 37, "uneven": 220, "bond": 255, "joint": 5, "round": 85, "relief": 170, "odd": 110, "bloom": 20},
+  "colours": ["1f1f21", "38383a", "2d2e33", "74767c", "51463f", "a7a79f"]
+}

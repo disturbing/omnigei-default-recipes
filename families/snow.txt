@@ -1,0 +1,37 @@
+; Snow: soft drifts, a crust that the wind cut, loose crystals and a little that shows through.
+sliders drifts=140 crust=90 loose=110 dirt=20 ice=30
+colours shade=c3d3e6 snow=f1f5fa dirt=8d8272 ice=b4cfe2
+half = flat 0.5
+lie = grain layers=3 x=2 y=2 salt=1 keep=0.42
+warp = grain layers=4 x=4 y=4 salt=2 keep=0.5
+wind = grain layers=4 warp=warp x=3 y=11 salt=3 keep=0.5 bend=0.05 bendy=0.03
+mid = grain layers=4 x=18 y=18 salt=4 keep=0.6
+fine = grain layers=3 x=120 y=120 salt=5 keep=0.85
+dust = grain layers=1 x=460 y=460 salt=6 keep=0.9
+h1 = lean half lie by=@drifts(0.1,0.9)
+cut = rise wind from=0.45 to=0.53
+h2 = lean h1 cut by=@crust(0.0,0.10)
+h3 = lean h2 wind by=@crust(0.05,0.28)
+h4 = lean h3 mid by=0.05
+c0 = pebbles tall warp=mid x=40 y=40 salt=7 many=@loose(0,50) size=0.6 thin=0.85 bend=0.004
+c1 = pebbles tall x=150 y=150 salt=8 many=@loose(20,140) size=0.95 thin=0.9
+h5 = lean h4 c0 by=@loose(0.0,0.04)
+h6 = lean h5 c1 by=0.014
+height = lean h6 fine by=0.018
+near = hollow near gain=6
+hol = hollow mid gain=5
+wide = hollow wide gain=3
+t1 = flat 0.72
+t2 = lean t1 hol by=-0.35
+t3 = lean t2 wide by=-0.45
+t4 = lean t3 lie by=0.25
+t5 = lean t4 near by=-0.25
+tone = lean t5 dust by=0.12
+i1 = lean wind lie by=-0.5
+ice = rise i1 from=@ice(0.99,0.45) to=@ice(1.0,0.70)
+s1 = shards edge x=30 y=30 salt=9 many=@dirt(0,40) size=0.35 thin=0.4
+s2 = rise s1 from=0.0 to=0.2
+layer - tone $shade $snow rough=0.80,0.62
+layer ice tone $ice $snow rough=0.25,0.45
+layer s2 fine $dirt $dirt rough=0.95,0.9
+end height deep=9000 wide=2500 sky=0.8

@@ -1,0 +1,7 @@
+{
+  "family": "iron",
+  "seed": 3,
+  "tile": 0.8,
+  "set": {"cover": 236, "pits": 110, "scale": 120, "fresh": 70, "film": 128, "polish": 60, "streak": 120},
+  "colours": ["6d6a6c", "5e4840", "2f1d1a", "74432f", "a9683f"]
+}

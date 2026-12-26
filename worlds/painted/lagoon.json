@@ -1,0 +1,38 @@
+{
+ "title": "Storybook lagoon",
+ "look": "storybook",
+ "seed": 44,
+ "materials": {
+  "meadow": "painted/meadow",
+  "cliff": "painted/cliff",
+  "cliff_mossy": "painted/cliff",
+  "sand": "painted/sand",
+  "snow": "painted/snow",
+  "cobbles": "painted/cobbles",
+  "dirt_road": "painted/woven_path"
+ },
+ "world": {
+  "like": "isles",
+  "island": {"radius": 62, "coast": 150, "scale": 300, "rise": 14},
+  "hills": {"high": 16, "scale": 300, "layers": 2},
+  "ranges": [
+   {
+    "at": [1024, 1024],
+    "long": 100,
+    "wide": 420,
+    "high": 170,
+    "rough": 15
+   }
+  ],
+  "rocks": [
+   {"name": "soft", "like": "wooded", "joints": 10, "gullies": 60}
+  ],
+  "regions": [
+   {
+    "rock": "soft",
+    "at": [1024, 1024],
+    "radius": 500
+   }
+  ]
+ }
+}

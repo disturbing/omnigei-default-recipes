@@ -1,0 +1,101 @@
+; Earth: fine crumbs, clods and broken stones that lie in it, with fine soil and wetness in the hollows.
+sliders gravel=60 stones=60 clods=120 cracks=0 damp=60 dust=60 undulate=120 roots=40
+colours dark_soil=2e2118 soil=5d4633 dust=8a7256 dark_stone=4f4a43 stone=8b8375 odd_stone=6e5644 wet=1d140d root=54402c
+half = flat 0.5
+lie = grain layers=4 x=2 y=2 salt=1 keep=0.55
+mid = grain layers=5 x=7 y=7 salt=2 keep=0.6
+fine = grain layers=4 x=60 y=60 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+; the ground itself
+g1 = lean half lie by=@undulate(0.1,0.9)
+g2 = lean g1 mid by=@clods(0.10,0.5)
+g3 = lean g2 fine by=0.10
+; crumbs of four sizes that press into it
+c1 = pebbles tall warp=fine x=17 y=17 salt=11 many=@clods(0,70) size=0.8 thin=0.8 bend=0.008
+c1i = pebbles id warp=fine x=17 y=17 salt=11 many=@clods(0,70) size=0.8 thin=0.8 bend=0.008
+c2 = pebbles tall warp=fine x=46 y=46 salt=12 many=@clods(10,110) size=0.8 thin=0.8 bend=0.003
+c2i = pebbles id warp=fine x=46 y=46 salt=12 many=@clods(10,110) size=0.8 thin=0.8 bend=0.003
+c3 = pebbles tall warp=dust x=120 y=120 salt=13 many=80 size=0.85 thin=0.8 bend=0.0008
+c3i = pebbles id warp=dust x=120 y=120 salt=13 many=80 size=0.85 thin=0.8 bend=0.0008
+k1 = lean g3 c1 by=0.20 mid=0.12
+k2 = lean g3 c2 by=0.10 mid=0.08
+k3 = lean g3 c3 by=0.05 mid=0.04
+s1 = max k1 k2
+s2 = max k3 g3
+earth0 = max s1 s2
+; the soil dries and tears: thin lines between plates
+plates = cells edge warp=mid x=8 y=8 salt=14 jitter=0.95 bend=0.012
+tear0 = rise plates from=0.012 to=0.045
+tear = turn tear0
+torn0 = rise lie from=@cracks(0.99,0.0) to=@cracks(1.0,0.35)
+torn = times tear torn0
+; broken stones of three sizes, half sunk
+b1 = shards tall warp=fine x=6 y=6 salt=21 many=@stones(0,26) size=0.55 thin=0.75 bend=0.003
+b1i = shards id warp=fine x=6 y=6 salt=21 many=@stones(0,26) size=0.55 thin=0.75 bend=0.003
+b2 = shards tall warp=fine x=18 y=18 salt=22 many=@gravel(0,50) size=0.7 thin=0.75 bend=0.002
+b2i = shards id warp=fine x=18 y=18 salt=22 many=@gravel(0,50) size=0.7 thin=0.75 bend=0.002
+b3 = shards tall x=52 y=52 salt=23 many=@gravel(2,80) size=0.75 thin=0.75
+b3i = shards id x=52 y=52 salt=23 many=@gravel(2,80) size=0.75 thin=0.75
+r1 = lean g2 b1 by=0.38 mid=0.18
+r2 = lean g2 b2 by=0.20 mid=0.12
+r3 = lean g2 b3 by=0.09 mid=0.06
+m1 = max r1 r2
+rocks0 = max m1 r3
+rocks = lean rocks0 fine by=0.02
+; hair roots
+rt = litter tall warp=mid x=5 y=5 salt=31 many=@roots(0,60) size=1.0 thin=0.02 bend=0.03
+ron = rise rt from=0.0 to=0.2
+rh = lean g3 ron by=0.11 mid=0
+e2 = max earth0 rh
+stone0 = over rocks earth0 soft=0.012
+bare = turn stone0
+h0 = max e2 rocks
+torn2 = times torn bare
+height = lean h0 torn2 by=-0.22 mid=0
+; what is on top here
+nn1 = over r1 r2 soft=0.004
+nn0 = max r1 r2
+nn2 = over nn0 r3 soft=0.004
+id1 = mix b2i b1i nn1
+id = mix b3i id1 nn2
+near = hollow near gain=5
+hol = hollow mid gain=3
+wide = hollow wide gain=2
+; soil settles on stones where they lie low
+buried = lean hol fine by=0.8
+clean0 = rise buried from=0.50 to=0.72
+clean = turn clean0
+stone = times stone0 clean
+over1 = over k1 k2 soft=0.004
+cid = mix c2i c1i over1
+t0 = lean half cid by=0.30
+t1 = lean t0 mid by=0.5
+t2 = lean t1 c3i by=0.22
+t3 = lean t2 dust by=0.25
+t4 = lean t3 hol by=-0.8
+tone = lean t4 near by=-0.5
+; dry dust lies on what stands high
+d1 = lean wide lie by=0.3
+
+d2 = lean d1 fine by=0.4
+pale0 = turn d2
+pale = rise pale0 from=@dust(0.80,0.30) to=@dust(1.0,0.75)
+st1 = lean half id by=0.75
+st2 = lean st1 fine by=0.45
+st3 = lean st2 near by=-0.4
+odd = rise id from=0.80 to=0.81
+oddly = times odd stone
+w1 = lean wide lie by=-0.7
+w2 = lean w1 mid by=0.3
+wetness = rise w2 from=@damp(0.99,0.20) to=@damp(1.0,0.62)
+dark = rise near from=0.55 to=0.95
+isroot0 = over rh earth0 soft=0.01
+isroot1 = times isroot0 ron
+isroot = times isroot1 bare
+layer - tone $dark_soil $soil rough=0.97,0.93
+layer pale tone $soil $dust rough=0.98,0.95
+layer isroot fine $root $dust rough=0.95,0.9
+layer stone st3 $dark_stone $stone rough=0.90,0.78
+layer oddly st3 $odd_stone $stone rough=0.90,0.80
+layer wetness tone $wet $dark_soil rough=0.42,0.80 shade=half,0
+end height deep=@undulate(3200,5200) wide=1000 sky=1.0

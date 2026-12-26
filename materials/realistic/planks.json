@@ -1,0 +1,7 @@
+{
+  "family": "boards",
+  "seed": 7,
+  "tile": 2.0,
+  "set": {"count": 170, "weather": 110, "stain": 150, "cracks": 70, "knots": 110, "gap": 60, "relief": 90, "vary": 110},
+  "colours": ["8c7459", "cbb596", "8b8579", "cfc9bc", "24262c"]
+}

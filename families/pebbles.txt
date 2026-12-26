@@ -1,0 +1,69 @@
+; Stones worn round by water, of three sizes, in sand.
+sliders large=140 middle=170 small=170 flat=120 sand=90 damp=0 vary=190 veins=90
+colours sand=6b5d49 pale_sand=a99678 dark_stone=4a4c4e stone=9a9890 warm_stone=8a6a52 pale_stone=cfcabd blue_stone=5f6b74 vein=d8d4c8
+half = flat 0.5
+lie = grain layers=4 x=2 y=2 salt=1 keep=0.55
+wave = grain layers=3 x=12 y=12 salt=2 keep=0.5
+fine = grain layers=3 x=90 y=90 salt=3 keep=0.8
+dust = grain layers=2 x=300 y=300 salt=4 keep=0.9
+g1 = lean half lie by=0.25
+g2 = lean g1 wave by=0.08
+b1 = pebbles tall warp=wave x=6 y=6 salt=21 many=@large(0,70) size=0.8 thin=0.78 bend=0.006
+i1 = pebbles id warp=wave x=6 y=6 salt=21 many=@large(0,70) size=0.8 thin=0.78 bend=0.006
+b2 = pebbles tall warp=wave x=15 y=15 salt=22 many=@middle(0,120) size=0.85 thin=0.78 bend=0.004
+i2 = pebbles id warp=wave x=15 y=15 salt=22 many=@middle(0,120) size=0.85 thin=0.78 bend=0.004
+b3 = pebbles tall warp=fine x=36 y=36 salt=23 many=@small(0,140) size=0.9 thin=0.8 bend=0.0006
+i3 = pebbles id warp=fine x=36 y=36 salt=23 many=@small(0,140) size=0.9 thin=0.8 bend=0.0006
+r1 = lean g2 b1 by=@flat(0.75,0.35) mid=0.12
+r2 = lean g2 b2 by=@flat(0.42,0.20) mid=0.09
+r3 = lean g2 b3 by=@flat(0.20,0.10) mid=0.05
+s1 = lean g2 fine by=0.03
+level = lean s1 half by=@sand(-0.10,0.20) mid=0
+m1 = max r1 r2
+m2 = max m1 r3
+h0 = max m2 level
+height = lean h0 dust by=0.004
+o1 = over r1 r2 soft=0.003
+o2 = over m1 r3 soft=0.003
+i12 = mix i2 i1 o1
+id = mix i3 i12 o2
+near = hollow near gain=5
+hol = hollow mid gain=2
+wide = hollow wide gain=1
+stone = over m2 level soft=0.008
+s0 = lean half id by=@vary(0.2,0.9)
+speck = grain layers=3 by=id x=150 y=150 salt=5 keep=0.8
+s2 = lean s0 speck by=0.45
+s3 = lean s2 wide by=-0.7
+s4 = lean s3 near by=-0.4
+cloudy = grain layers=3 by=id x=14 y=14 salt=6 keep=0.6
+tone = lean s4 cloudy by=0.35
+other = bands id id lines=17 saw=1
+warm0 = rise other from=0.70 to=0.71
+warm = times warm0 stone
+p1 = turn other
+p2 = rise p1 from=0.84 to=0.85
+pale = times p2 stone
+third = bands id id lines=41 saw=1
+b0 = rise third from=0.72 to=0.73
+blue = times b0 stone
+; thin lines of quartz through some
+vf = grain layers=2 by=id x=9 y=9 salt=7 keep=0.4
+v1 = ridge vf
+v2 = rise v1 from=0.95 to=0.995
+v3 = rise third from=@veins(0.99,0.4) to=@veins(1.0,0.41)
+vein0 = times v2 v3
+vein = times vein0 stone
+e1 = lean half dust by=0.6
+e2 = lean e1 fine by=0.5
+e3 = lean e2 hol by=-0.7
+w0 = lean lie hol by=0.5
+wetness = rise w0 from=@damp(0.99,0.0) to=@damp(1.0,0.45)
+layer - e3 $sand $pale_sand rough=0.96,0.92
+layer stone tone $dark_stone $stone rough=0.72,0.55
+layer warm tone $dark_stone $warm_stone rough=0.72,0.55
+layer blue tone $dark_stone $blue_stone rough=0.65,0.5
+layer pale tone $stone $pale_stone rough=0.70,0.5
+layer vein half $vein $vein rough=0.6,0.6
+layer wetness tone #2a2823 $dark_stone rough=0.15,0.3
+end height deep=6500 wide=1000 sky=1.0

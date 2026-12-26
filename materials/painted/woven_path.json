@@ -1,0 +1,6 @@
+{
+  "pictures": {"height": "pictures/weave_height.png"},
+  "tile": 1.2,
+  "set": {"depth": 140, "rough": 215},
+  "colours": ["6a4a34", "e0b880"]
+}

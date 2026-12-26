@@ -1,0 +1,7 @@
+{
+  "family": "roof",
+  "seed": 11,
+  "tile": 2.0,
+  "set": {"columns": 200, "rows": 110, "uneven": 30, "split": 20, "curved": 230, "chipped": 60, "lichen": 60, "moss": 20},
+  "colours": ["6e2f1e", "b8613f", "8a4a34", "cf8a62", "1d1210", "a9a184", "525f28"]
+}

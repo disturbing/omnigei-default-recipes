@@ -1,0 +1,66 @@
+; Sawn boards or staves, grain down the picture.
+sliders count=65 weather=110 stain=225 cracks=70 knots=110 gap=60 relief=90 vary=110
+colours dark_wood=8c7459 light_wood=cbb596 dark_grey=8b8579 light_grey=cfc9bc stain=24262c
+warp = grain layers=2 x=3 y=2 salt=1 keep=0.5
+id = split id x=@count(3,12) y=1 salt=2 jitter=0.25
+edge = split edge warp=warp x=@count(3,12) y=1 salt=2 jitter=0.25 bend=0.0015
+across = split across x=@count(3,12) y=1 salt=2 jitter=0.25
+; growth rings are lines of equal value of a stretched field that knots push up
+heart = grain layers=3 by=id x=7 y=1 salt=3 keep=0.32
+kd = cells near warp=warp x=6 y=5 salt=4 jitter=0.95 bend=0.05
+kid = cells id warp=warp x=6 y=5 salt=4 jitter=0.95 bend=0.05
+kon = rise kid from=@knots(65000,24000) to=@knots(65500,44000)
+kd2 = lean kd kid by=-0.12 mid=1.0
+kfar = rise kd2 from=1500 to=15000
+knear = turn kfar
+kpush = times knear kon
+kcore = rise kpush from=0.72 to=0.95
+rings = bands heart kpush lines=24 weight=3
+late = rise rings from=0.2 to=1.0
+fibre = grain layers=3 by=id x=170 y=5 salt=5 keep=0.75
+pore = grain layers=2 by=id x=480 y=16 salt=6 keep=0.7
+patch = grain layers=4 by=id x=9 y=3 salt=7 keep=0.6
+half = flat 0.5
+t1 = lean half late by=@relief(-0.22,-0.36) mid=0.45
+t2 = lean t1 fibre by=0.6
+t3 = lean t2 patch by=0.5
+t4 = lean t3 id by=@vary(0.0,0.6)
+open = rise pore from=0.60 to=0.86
+tone0 = lean t4 pore by=0.55
+tone = lean tone0 open by=-0.42 mid=0
+; what the weather greys: patches, less where the late wood is hard
+wx = lean patch late by=-0.22 mid=0.5
+wx2 = lean wx fibre by=0.6
+grey = rise wx2 from=@weather(0.98,-0.0) to=@weather(1.0,0.36)
+; black stain in the pores, in clouds that are long down the board
+cloud = grain layers=6 by=id x=11 y=2 salt=8 keep=0.68
+soft = rise cloud from=@stain(0.99,0.28) to=@stain(1.0,0.98)
+st1 = lean soft fibre by=0.9
+st2 = lean st1 pore by=1.2
+bite = rise st2 from=0.0 to=0.85
+stain = times bite soft
+; drying cracks: thin lines in a stretched field, only in places
+crk = grain layers=2 by=id x=26 y=2 salt=9 keep=0.3
+line = ridge crk
+thin = rise line from=0.93 to=0.995
+where = rise patch from=@cracks(0.95,0.30) to=@cracks(1.0,0.60)
+crack = times thin where
+solid = rise edge from=@gap(200,3000) to=@gap(900,5200)
+round = rise edge from=@gap(0,1500) to=@gap(3000,15000)
+gap = turn solid
+dark = max gap crack
+; height: board, edge, grain, crack
+h0 = lean half id by=0.18
+h1 = lean h0 late by=@relief(0.02,0.22)
+h2 = lean h1 fibre by=@relief(0.05,0.42)
+h3 = lean h2 pore by=@relief(0.05,0.30)
+h3b = lean h3 open by=-0.12 mid=0
+h4 = lean h3b crack by=-0.4 mid=0
+h5 = lean h4 round by=0.30 mid=1.0
+height = times h5 solid
+layer - tone $dark_wood $light_wood rough=0.78,0.62 metal=0 shade=half,0
+layer grey tone $dark_grey $light_grey rough=0.92,0.84 metal=0 shade=half,0
+layer kcore rings #3a2416 #7a5232 rough=0.7,0.6 metal=0 shade=half,0
+layer stain tone $stain $stain rough=0.9,0.85 metal=0 shade=half,0
+layer dark tone #0b0806 #140f0b rough=0.95,0.95 metal=0 shade=half,0
+end height deep=520 wide=1000 sky=0.8

@@ -1,0 +1,5 @@
+{
+  "pictures": {"color": "pictures/flowers.png"},
+  "tile": 3,
+  "set": {"depth": 160, "rough": 235}
+}

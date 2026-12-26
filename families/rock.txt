@@ -1,0 +1,95 @@
+; A face of rock: broken along planes at four scales, in beds, with weather, stains, lichen and moss on it.
+sliders beds=60 blocks=170 rough=130 cracks=80 stain=90 rust=40 lichen=50 moss=0 vary=130
+colours dark_rock=45464a rock=8b8a87 dark_bed=5a5350 light_bed=a8a196 stain=2e2c2a rust=8a5a34 lichen=b9b79a dark_moss=2f3a18 moss=6f7a35
+half = flat 0.5
+warp = grain layers=5 x=4 y=4 salt=1 keep=0.55
+fold = grain layers=3 x=2 y=3 salt=2 keep=0.45
+fine = grain layers=4 x=50 y=50 salt=3 keep=0.8
+dust = grain layers=2 x=280 y=280 salt=4 keep=0.9
+; planes: each piece of a broken face tilts its own way
+ai = cells id warp=warp x=4 y=5 salt=11 jitter=0.95 bend=0.035
+ax = cells across warp=warp x=4 y=5 salt=11 jitter=0.95 bend=0.035
+ay = cells down warp=warp x=4 y=5 salt=11 jitter=0.95 bend=0.035
+ae = cells edge warp=warp x=4 y=5 salt=11 jitter=0.95 bend=0.035
+ap = slope ax ay ai tilt=15000 salt=12
+bi = cells id warp=warp x=9 y=13 salt=13 jitter=0.95 bend=0.014
+bx = cells across warp=warp x=9 y=13 salt=13 jitter=0.95 bend=0.014
+by = cells down warp=warp x=9 y=13 salt=13 jitter=0.95 bend=0.014
+be = cells edge warp=warp x=9 y=13 salt=13 jitter=0.95 bend=0.014
+bp = slope bx by bi tilt=15000 salt=14
+ci = cells id warp=warp x=27 y=34 salt=15 jitter=0.95 bend=0.006
+cx = cells across warp=warp x=27 y=34 salt=15 jitter=0.95 bend=0.006
+cy = cells down warp=warp x=27 y=34 salt=15 jitter=0.95 bend=0.006
+cp = slope cx cy ci tilt=12000 salt=16
+rag = ragged layers=6 warp=fold x=6 y=8 salt=17 bend=0.02 bendy=0.02 keep=0.6
+; beds: a few thick ones, thin ones within
+bed1 = grain layers=3 warp=fold x=1 y=10 salt=18 keep=0.5 bend=0.02 bendy=0.03
+bed2 = grain layers=4 warp=fold x=2 y=34 salt=19 keep=0.75 bend=0.02 bendy=0.03
+ledge = rise bed1 from=0.42 to=0.52
+h1 = lean half fold by=0.20
+h2 = lean h1 ap by=@blocks(0.10,0.55)
+h3 = lean h2 ai by=@blocks(0.02,0.18)
+h4 = lean h3 bp by=@blocks(0.05,0.32)
+h5 = lean h4 bi by=@blocks(0.02,0.12)
+h6 = lean h5 cp by=@rough(0.03,0.13)
+h7 = lean h6 rag by=@rough(0.05,0.30) mid=0.3
+h8 = lean h7 ledge by=@beds(0.0,0.42)
+h9 = lean h8 bed2 by=@beds(0.0,0.30)
+h10 = lean h9 fine by=@rough(0.02,0.07)
+; open joints between the large pieces, and only here and there
+j1 = rise ae from=0.0 to=0.022
+j2 = turn j1
+j3 = rise be from=0.0 to=0.025
+j4 = turn j3
+j5 = rise fold from=0.50 to=0.62
+j6 = times j4 j5
+j7 = max j2 j6
+open0 = grain layers=4 x=3 y=4 salt=24 keep=0.6
+some = rise open0 from=0.44 to=0.72
+joint = times j7 some
+height = lean h10 joint by=@cracks(0.0,-0.30) mid=0
+near = hollow near gain=5
+hol = hollow mid gain=2.5
+wide = hollow wide gain=1.3
+cloud = grain layers=6 x=3 y=3 salt=21 keep=0.7
+v1 = lean half ai by=@vary(0.0,0.6)
+v2 = lean v1 bi by=@vary(0.0,0.35)
+v3 = lean v2 cloud by=0.5
+v4 = lean v3 fine by=0.55
+v5 = lean v4 dust by=0.3
+v6 = lean v5 hol by=-0.6
+v7 = lean v6 wide by=-0.6
+tone = lean v7 near by=-0.45
+b1 = lean bed1 bed2 by=0.9
+bedcol = rise b1 from=0.35 to=0.65
+bon = flat @beds(0.0,1.0)
+bedded = times bedcol bon
+; water runs down and leaves dark streaks
+run = grain layers=4 warp=fold x=22 y=2 salt=22 keep=0.65 bend=0.02 bendy=0
+s1 = lean run cloud by=0.7
+s2 = lean s1 fine by=0.35
+s3 = rise s2 from=@stain(0.98,0.30) to=@stain(1.0,0.85)
+r1 = lean cloud hol by=0.5
+r2 = lean r1 dust by=0.3
+r3 = rise r2 from=@rust(0.99,0.40) to=@rust(1.0,0.85)
+; lichen: flat crusts of many sizes on what stands free
+ln = pebbles edge warp=fine x=19 y=19 salt=23 many=120 size=0.8 thin=0.9 bend=0.005
+l1 = lean cloud wide by=-0.8
+l2 = lean l1 warp by=0.4
+l3 = rise l2 from=@lichen(0.99,0.38) to=@lichen(1.0,0.75)
+l4 = lean ln fine by=0.9
+l5 = rise l4 from=0.10 to=0.42
+lich = times l5 l3
+; moss: where it is hollow and wet
+m1 = lean wide cloud by=0.9
+m2 = lean m1 hol by=0.5
+m3 = lean m2 fine by=0.6
+mossy = rise m3 from=@moss(0.99,0.30) to=@moss(1.0,0.48)
+mt = lean fine dust by=0.8
+layer - tone $dark_rock $rock rough=0.93,0.82
+layer bedded tone $dark_bed $light_bed rough=0.95,0.85
+layer r3 tone $rust $rock rough=0.95,0.9
+layer s3 tone $stain $dark_rock rough=0.85,0.8
+layer lich mt $rock $lichen rough=0.97,0.95
+layer mossy mt $dark_moss $moss rough=0.98,0.96
+end height deep=36000 wide=3000 sky=1.0

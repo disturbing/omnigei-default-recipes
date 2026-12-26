@@ -1,0 +1,5 @@
+{
+  "like": "realistic/brick",
+  "set": {"round": 70, "odd": 60, "bloom": 0},
+  "colours": ["d8bfa0", "f0dcc0", "b5482f", "e07a4e", "c95f63", "f0dcc0"]
+}

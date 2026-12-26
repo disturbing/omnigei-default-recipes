@@ -1,0 +1,61 @@
+; Sand: ripples that the wind makes, grains of several colours, and a few pebbles.
+sliders ripples=130 length=90 undulate=100 pebbles=30 coarse=90 damp=0 shells=0
+colours dark_sand=9a7b52 sand=c9aa7a pale_sand=e2cda4 dark_grain=5c4a38 stone=8d8478 wet=6d5538 shell=f0e6d6
+half = flat 0.5
+lie = grain layers=4 x=2 y=2 salt=1 keep=0.5
+warp = grain layers=3 x=4 y=3 salt=2 keep=0.4
+mid = grain layers=4 x=14 y=14 salt=3 keep=0.6
+fine = grain layers=3 x=110 y=110 salt=4 keep=0.85
+dust = grain layers=1 x=420 y=420 salt=5 keep=0.9
+; lines across the picture that bend, fork and fade
+down = split down x=1 y=1 salt=6
+r0 = bands down warp lines=@length(34,12) weight=5
+r1 = bands down warp lines=@length(33,11) weight=4
+forks = rise mid from=0.35 to=0.65
+r2 = mix r0 r1 forks
+crest = rise r2 from=0.05 to=1.0
+strong = rise lie from=-0.0 to=0.55
+rip = times crest strong
+h1 = lean half lie by=@undulate(0.1,0.9)
+h2 = lean h1 rip by=@ripples(0.0,0.17)
+h3 = lean h2 mid by=0.06
+g0 = pebbles tall x=230 y=230 salt=7 many=130 size=1.0 thin=0.9
+gi = pebbles id x=230 y=230 salt=7 many=130 size=1.0 thin=0.9
+h4 = lean h3 g0 by=@coarse(0.005,0.03)
+h5 = lean h4 fine by=0.02
+p0 = pebbles tall warp=mid x=16 y=16 salt=8 many=@pebbles(0,40) size=0.35 thin=0.75 bend=0.004
+pi = pebbles id warp=mid x=16 y=16 salt=8 many=@pebbles(0,40) size=0.35 thin=0.75 bend=0.004
+ph = lean h3 p0 by=0.12 mid=0.2
+q0 = shards tall warp=mid x=11 y=11 salt=9 many=@shells(0,40) size=0.3 thin=0.6 bend=0.004
+qh = lean h3 q0 by=0.09 mid=0.2
+o1 = max h5 ph
+height = max o1 qh
+near = hollow near gain=5
+hol = hollow mid gain=5
+wide = hollow wide gain=2.5
+t1 = lean half gi by=0.45
+t2 = lean t1 fine by=0.45
+t3 = lean t2 lie by=0.45
+t4 = lean t3 hol by=-0.6
+tone = lean t4 dust by=0.25
+; heavy dark grains gather in the troughs, light ones on the crests
+d1 = lean hol mid by=0.5
+d2 = lean d1 gi by=0.5
+dark = rise d2 from=0.52 to=1.0
+paler = turn wide
+l1 = lean paler lie by=0.25
+light = rise l1 from=0.42 to=1.0
+k = rise gi from=@coarse(0.99,0.86) to=@coarse(1.0,0.90)
+stone = over ph h5 soft=0.006
+st = lean pi fine by=0.5
+shell = over qh h5 soft=0.006
+w1 = lean lie wide by=0.7
+wetness = rise w1 from=@damp(0.99,0.0) to=@damp(1.0,0.50)
+layer - tone $dark_sand $sand rough=0.97,0.92
+layer light tone $sand $pale_sand rough=0.97,0.93
+layer dark tone $dark_grain $dark_sand rough=0.95,0.9
+layer k gi $dark_grain $dark_sand rough=0.9,0.8
+layer wetness tone $wet $dark_sand rough=0.30,0.55
+layer stone st $dark_grain $stone rough=0.75,0.6
+layer shell fine $sand $shell rough=0.6,0.5
+end height deep=6000 wide=2000 sky=1.0
