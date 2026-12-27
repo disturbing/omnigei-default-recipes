@@ -26,9 +26,9 @@ The folder `realistic` or `painted` is the group of a recipe and a part of its n
 Make a pack of your own and add this one:
 
 ```sh
-omnigei pack new my_recipes
+omnigei order new my_recipes
 cd my_recipes
-omnigei pack add github:disturbing/omnigei-default-recipes@v1
+omnigei order add github:disturbing/omnigei-default-recipes@v1
 ```
 
 Your `pack.json` now names this pack `default`, with the exact commit. It stays the same until you add another version.
@@ -53,8 +53,8 @@ Don't edit the ones here. Say in your pack what yours is like, and only what dif
 Then let the engine check it, and draw all your materials into `sheet.png`:
 
 ```sh
-omnigei pack test
-omnigei pack show
+omnigei order test
+omnigei order show
 ```
 
 A mistake names the file, the line and what is allowed.
@@ -72,13 +72,13 @@ Copy one from [`worlds/`](worlds/) into the `worlds` folder of your pack and wri
 | `world` | The land: `snow`, `island`, `hills`, `ranges`, `rocks`, `regions` and `climate`, in metres, degrees and percent |
 | `title`, `start`, `sun`, `haze` | Its name, the hour it begins at, the sun's way and the haze |
 
-`omnigei pack test` reads a world with the same code that makes the land. Then build it:
+`omnigei order test` reads a world with the same code that makes the land. Then build it:
 
 ```sh
-omnigei pack cook my_world ../my_world --art FOLDER
+omnigei order my_world ../my_world --art FOLDER
 ```
 
-`cook` also takes a world of this pack as it is, such as `default:painted/lagoon`. It needs a checkout of the engine. Worlds with the look `storybook` need no `--art`. The others take their trees and stones from that folder, since no recipe makes those yet, and the engine says how to get it.
+`omnigei order` also takes a world of this pack as it is, such as `default:painted/lagoon`. It needs a checkout of the engine. Worlds with the look `storybook` need no `--art`. The others take their trees and stones from that folder, since no recipe makes those yet, and the engine says how to get it.
 
 ## Mix worlds in a menu
 
